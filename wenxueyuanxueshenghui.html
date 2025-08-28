@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文学院学生会</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(90deg, #3a1c71, #d76d77, #ffaf7b);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .nav-tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .nav-tab.active {
+            color: #3a1c71;
+            border-bottom: 3px solid #3a1c71;
+            background: #fff;
+        }
+        
+        .nav-tab:hover {
+            background: #e9ecef;
+        }
+        
+        .page {
+            display: none;
+            padding: 20px;
+            min-height: 500px;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        .welcome-content {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .welcome-icon {
+            font-size: 4rem;
+            color: #3a1c71;
+            margin-bottom: 20px;
+        }
+        
+        .welcome-content h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #3a1c71;
+        }
+        
+        .welcome-content p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #555;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #3a1c71;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            background: #4d2694;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .department-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .department-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        
+        .department-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-image {
+            height: 180px;
+            overflow: hidden;
+        }
+        
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .department-card:hover .card-image img {
+            transform: scale(1.05);
+        }
+        
+        .card-content {
+            padding: 20px;
+        }
+        
+        .card-content h3 {
+            margin-bottom: 10px;
+            color: #3a1c71;
+        }
+        
+        .card-content p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        .detail-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .detail-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .detail-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .minister-info {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .minister-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .minister-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+            border: 3px solid #3a1c71;
+        }
+        
+        .minister-details h3 {
+            color: #3a1c71;
+            margin-bottom: 5px;
+        }
+        
+        .minister-contact {
+            margin-top: 15px;
+        }
+        
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .gallery-image {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        
+        .gallery-image:hover {
+            transform: scale(1.05);
+        }
+        
+        .back-button {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 8px 16px;
+            background: #6c757d;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .back-button:hover {
+            background: #5a6268;
+        }
+        
+        .contact-info {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .contact-info h3 {
+            color: #3a1c71;
+            margin-bottom: 15px;
+        }
+        
+        .qq-group {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #3a1c71;
+            margin: 10px 0;
+        }
+        
+        .update-info {
+            font-size: 0.9rem;
+            color: #6c757d;
+            margin-top: 20px;
+        }
+        
+        .api-status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-left: 10px;
+        }
+        
+        .status-connected {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-disconnected {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            color: #6c757d;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-book-open"></i>
+            </div>
+            <h1>文学院学生会</h1>
+            <div class="subtitle">汇聚文院精英，服务全院师生</div>
+        </header>
+        
+        <div class="nav-tabs">
+            <div class="nav-tab active" data-page="welcome">首页</div>
+            <div class="nav-tab" data-page="departments">部门列表</div>
+            <div class="nav-tab" data-page="contact">联系我们</div>
+        </div>
+        
+        <div class="page active" id="welcome">
+            <div class="welcome-content">
+                <div class="welcome-icon">
+                    <i class="fas fa-university"></i>
+                </div>
+                <h2>欢迎来到文学院学生会</h2>
+                <p>文学院学生会是由文学院学生组成的自我管理、自我教育、自我服务的群众性组织，是学院联系学生的桥梁和纽带。我们致力于丰富同学们的校园文化生活，提供展示才华的舞台，服务全院师生。</p>
+                <button class="btn" id="explore-btn">探索各部门 <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+        
+        <div class="page" id="departments">
+            <h2>部门列表</h2>
+            <p>点击下方部门卡片查看详细信息和活动内容</p>
+            
+            <div class="department-grid">
+                <!-- 部门卡片将通过JavaScript动态生成 -->
+            </div>
+        </div>
+        
+        <div class="page" id="detail">
+            <div class="back-button" id="back-button">
+                <i class="fas fa-arrow-left"></i> 返回列表
+            </div>
+            
+            <div class="department-detail">
+                <!-- 部门详情内容将通过JavaScript动态生成 -->
+            </div>
+        </div>
+        
+        <div class="page" id="contact">
+            <div class="welcome-content">
+                <div class="welcome-icon">
+                    <i class="fas fa-comments"></i>
+                </div>
+                <h2>联系我们</h2>
+                <p>如有任何问题或建议，欢迎通过以下方式联系我们：</p>
+                
+                <div class="contact-info">
+                    <h3>文学院学生会官方QQ群</h3>
+                    <div class="qq-group">897525679</div>
+                    <p>扫码或搜索群号加入我们的官方QQ群</p>
+                    <div style="margin: 20px auto; width: 150px; height: 150px; background: #f0f0f0; display: flex; align-items: center; justify-content: center; border-radius: 10px;">
+                        <div style="text-align: center;">
+                            <div style="font-size: 0.8rem; margin-bottom: 5px;">模拟二维码</div>
+                            <i class="fas fa-qrcode" style="font-size: 80px; color: #3a1c71;"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="update-info">
+                    <p>最后更新于: <span id="last-updated">2023-11-15</span></p>
+                    <p>数据状态: <span class="api-status status-connected">已连接后端API</span></p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2023 文学院学生会 - 所有权利保留</p>
+        </footer>
+    </div>
+
+    <script>
+        // 模拟从后端API获取的数据
+        const departments = [
+            {
+                id: 0,
+                name: "学生会主席团",
+                coverImage: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80",
+                description: "学生会最高决策机构，负责统筹协调各部门工作，制定学生会发展战略和重大决策，代表学生会与校内外组织沟通交流。",
+                minister: {
+                    name: "张三",
+                    position: "主席",
+                    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80",
+                    contact: "123456789",
+                    intro: "负责全面工作，协调各部门关系，对外代表文学院学生会。"
+                },
+                images: [
+                    "https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80"
+                ]
+            },
+            {
+                id: 1,
+                name: "文联部",
+                coverImage: "https://images.unsplash.com/photo-1547036967-23d11aacaee0?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80",
+                description: "负责组织各类文艺活动和文学创作，丰富同学们的课余文化生活，培养文艺骨干，营造良好的校园文化氛围。",
+                minister: {
+                    name: "李四",
+                    position: "部长",
+                    avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80",
+                    contact: "123456788",
+                    intro: "热爱文艺工作，有丰富的活动组织经验。"
+                },
+                images: [
+                    "https://images.unsplash.com/photo-1547036967-23d11aacaee0?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80"
+                ]
+            },
+            {
+                id: 2,
+                name: "秘书部",
+                coverImage: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80",
+                description: "负责学生会的日常文书工作、档案管理、会议记录和内部协调，是学生会的枢纽部门。",
+                minister: {
+                    name: "王五",
+                    position: "部长",
+                    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80",
+                    contact: "123456787",
+                    intro: "做事细致认真，擅长文档处理和协调工作。"
+                },
+                images: [
+                    "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80"
+                ]
+            },
+            {
+                id: 3,
+                name: "组织部",
+                coverImage: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80",
+                description: "负责学生会干部的管理、考核和培训，组织内部建设活动，完善学生会组织架构。",
+                minister: {
+                    name: "赵六",
+                    position: "部长",
+                    avatar: "https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80",
+                    contact: "123456786",
+                    intro: "擅长人员管理和组织规划工作。"
+                },
+                images: [
+                    "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80"
+                ]
+            },
+            {
+                id: 4,
+                name: "生活部",
+                coverImage: "https://images.unsplash.com/photo-1559028012-481c04fa702d?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80",
+                description: "关注同学生活需求，负责宿舍文化建设、生活服务和组织各类生活相关的活动。",
+                minister: {
+                    name: "钱七",
+                    position: "部长",
+                    avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80",
+                    contact: "123456785",
+                    intro: "热心为同学服务，关注生活细节。"
+                },
+                images: [
+                    "https://images.unsplash.com/photo-1559028012-481c04fa702d?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80"
+                ]
+            },
+            {
+                id: 5,
+                name: "记者团",
+                coverImage: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80",
+                description: "负责学院活动的新闻报道、摄影摄像工作，运营学生会新媒体平台，宣传学院动态。",
+                minister: {
+                    name: "孙八",
+                    position: "团长",
+                    avatar: "https://images.unsplash.com/photo-1519345182560-3f2917c472ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80",
+                    contact: "123456784",
+                    intro: "热爱新闻工作，擅长写作和摄影。"
+                },
+                images: [
+                    "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1545235617-9465d2a55698?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80"
+                ]
+            },
+            {
+                id: 6,
+                name: "体育部",
+                coverImage: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80",
+                description: "组织开展各类体育活动和比赛，提高同学身体素质，丰富校园体育文化。",
+                minister: {
+                    name: "周九",
+                    position: "部长",
+                    avatar: "https://images.unsplash.com/photo-1566492031773-4f4e44671d66?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80",
+                    contact: "123456783",
+                    intro: "体育特长生，擅长组织各类体育活动。"
+                },
+                images: [
+                    "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1536922246289-88c42f957773?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80"
+                ]
+            }
+        ];
+
+        // DOM元素
+        const navTabs = document.querySelectorAll('.nav-tab');
+        const pages = document.querySelectorAll('.page');
+        const departmentGrid = document.querySelector('.department-grid');
+        const detailPage = document.getElementById('detail');
+        const departmentDetail = document.querySelector('.department-detail');
+        const backButton = document.getElementById('back-button');
+        const exploreBtn = document.getElementById('explore-btn');
+
+        // 初始化
+        function init() {
+            // 生成部门卡片
+            renderDepartmentCards();
+            
+            // 添加导航标签事件监听
+            navTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const pageId = tab.getAttribute('data-page');
+                    showPage(pageId);
+                    
+                    // 更新活动标签
+                    navTabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                });
+            });
+            
+            // 返回按钮事件
+            backButton.addEventListener('click', () => {
+                showPage('departments');
+                
+                // 更新活动标签
+                navTabs.forEach(t => t.classList.remove('active'));
+                document.querySelector('[data-page="departments"]').classList.add('active');
+            });
+            
+            // 探索按钮事件
+            exploreBtn.addEventListener('click', () => {
+                showPage('departments');
+                
+                // 更新活动标签
+                navTabs.forEach(t => t.classList.remove('active'));
+                document.querySelector('[data-page="departments"]').classList.add('active');
+            });
+        }
+
+        // 显示指定页面
+        function showPage(pageId) {
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            if (pageId === 'detail') {
+                detailPage.classList.add('active');
+            } else {
+                document.getElementById(pageId).classList.add('active');
+            }
+        }
+
+        // 渲染部门卡片
+        function renderDepartmentCards() {
+            departmentGrid.innerHTML = '';
+            
+            departments.forEach(dept => {
+                const card = document.createElement('div');
+                card.className = 'department-card';
+                card.innerHTML = `
+                    <div class="card-image">
+                        <img src="${dept.coverImage}" alt="${dept.name}">
+                    </div>
+                    <div class="card-content">
+                        <h3>${dept.name}</h3>
+                        <p>${dept.description.substring(0, 80)}...</p>
+                    </div>
+                `;
+                
+                card.addEventListener('click', () => showDepartmentDetail(dept.id));
+                departmentGrid.appendChild(card);
+            });
+        }
+
+        // 显示部门详情
+        function showDepartmentDetail(deptId) {
+            const dept = departments.find(d => d.id === deptId);
+            
+            departmentDetail.innerHTML = `
+                <div class="detail-header">
+                    <h2>${dept.name}</h2>
+                    <p>${dept.description}</p>
+                </div>
+                
+                <div class="detail-content">
+                    <div class="minister-info">
+                        <h3>部长信息</h3>
+                        <div class="minister-header">
+                            <img class="minister-avatar" src="${dept.minister.avatar}" alt="${dept.minister.name}">
+                            <div class="minister-details">
+                                <h3>${dept.minister.name}</h3>
+                                <p>${dept.minister.position}</p>
+                            </div>
+                        </div>
+                        <div class="minister-contact">
+                            <p><strong>联系方式:</strong> ${dept.minister.contact}</p>
+                            <p><strong>个人简介:</strong> ${dept.minister.intro}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="activity-images">
+                        <h3>活动照片</h3>
+                        <div class="image-gallery">
+                            ${dept.images.map(img => `<img class="gallery-image" src="${img}" alt="${dept.name}活动">`).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            showPage('detail');
+        }
+
+        // 模拟从后端API获取数据
+        function fetchDataFromBackend() {
+            // 这里应该是实际的API调用代码
+            // 例如: fetch('https://your-api-endpoint.com/departments')
+            //   .then(response => response.json())
+            //   .then(data => {
+            //       // 更新页面数据
+            //       departments = data;
+            //       renderDepartmentCards();
+            //       updateLastUpdated();
+            //   });
+            
+            // 由于是示例，我们只模拟一下
+            console.log("从后端API获取数据...");
+            
+            // 模拟更新最后更新时间
+            updateLastUpdated();
+        }
+
+        // 更新最后更新时间
+        function updateLastUpdated() {
+            const now = new Date();
+            const formattedDate = `${now.getFullYear()}-${(now.getMonth()+1).toString().padStart(2, '0')}-${now.getDate().toString().padStart(2, '0')}`;
+            document.getElementById('last-updated').textContent = formattedDate;
+        }
+
+        // 初始化应用
+        window.onload = init;
+        
+        // 模拟页面加载时从后端获取数据
+        setTimeout(fetchDataFromBackend, 1000);
+    </script>
+</body>
+</html>
